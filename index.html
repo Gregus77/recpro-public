@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ride Copilot — la course vaut-elle le coup ?</title>
+<meta name="description" content="Ride Copilot montre aux chauffeurs VTC, sur le téléphone, si une offre Uber Driver ou Bolt Driver est rentable. Essai 7 jours, puis 9,90 € par mois.">
+<style>
+  :root {
+    --bg: #10140f;
+    --bg-2: #181e16;
+    --ink: #f3efe4;
+    --muted: #b7b1a4;
+    --line: #2c3428;
+    --green: #3dd68c;
+    --amber: #f0b429;
+    --red: #ff6b57;
+    --green-dim: #163528;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 420px at 80% -10%, #243222 0%, transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 0 8px;
+  }
+  .brand { font-weight: 700; letter-spacing: .02em; text-decoration: none; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: .95rem; }
+  nav a:hover { color: var(--ink); }
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 42px 0 28px; }
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 16px; }
+  .lead { color: var(--muted); font-size: 1.12rem; margin: 0 0 22px; max-width: 38rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-block;
+    background: var(--green);
+    color: #062214;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 14px 18px;
+    border-radius: 999px;
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .ghost { color: var(--muted); text-decoration: none; padding: 14px 4px; }
+  .ghost:hover { color: var(--ink); }
+  .note { color: var(--muted); font-size: .92rem; margin-top: 14px; }
+  .bubble {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 22px;
+    box-shadow: 0 24px 60px #0006;
+  }
+  .bubble .tag { color: var(--muted); font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
+  .fare { font-size: 2.6rem; font-weight: 700; letter-spacing: -.04em; margin: 8px 0 0; }
+  .meta { color: var(--muted); margin: 0 0 16px; }
+  .score {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--green-dim);
+    color: var(--green);
+    border-radius: 18px;
+    padding: 14px 16px;
+  }
+  .score strong { font-size: 1.7rem; letter-spacing: -.03em; }
+  .score em { font-style: normal; font-weight: 800; letter-spacing: .08em; }
+  .fine { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
+  .legend { display: flex; gap: 14px; margin-top: 14px; color: var(--muted); font-size: .88rem; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .dot.g { background: var(--green); }
+  .dot.a { background: var(--amber); }
+  .dot.r { background: var(--red); }
+  section { padding: 28px 0; }
+  h2 { font-size: 1.7rem; letter-spacing: -.03em; margin: 0 0 8px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+  .step, .price, .trust li {
+    background: #141a13;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  .step { padding: 18px; }
+  .step b { display: block; color: var(--green); font-size: .85rem; letter-spacing: .06em; margin-bottom: 8px; }
+  .price {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 18px;
+    padding: 22px;
+    align-items: center;
+  }
+  .amount { font-size: 2.4rem; letter-spacing: -.04em; margin: 0; }
+  .amount small { font-size: 1rem; color: var(--muted); letter-spacing: 0; }
+  ul.trust { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .trust li { padding: 14px 16px; }
+  footer { color: var(--muted); padding: 28px 0 48px; font-size: .92rem; }
+  footer a { color: var(--ink); }
+  @media (max-width: 800px) {
+    .hero, .steps, .price, ul.trust { grid-template-columns: 1fr; }
+    header { align-items: flex-start; }
+    nav a { margin-left: 0; margin-right: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">Ride Copilot <span>· GG Studio Apps</span></a>
+    <nav>
+      <a href="#offre">L'offre</a>
+      <a href="ride-copilot-confidentialite.html">Confidentialité</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Une course s'affiche. Vous savez si elle paie.</h1>
+        <p class="lead">Ride Copilot lit l'offre Uber Driver ou Bolt Driver, applique vos frais, et affiche un verdict coloré avec une note sur 10. Le calcul reste sur votre téléphone. L'application n'accepte et ne refuse jamais une course à votre place.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:gregoryguyot.gg@gmail.com?subject=Ride%20Copilot%20%E2%80%94%20je%20veux%20le%20lien&amp;body=Bonjour%2C%0A%0AJe%20suis%20chauffeur%20et%20je%20veux%20tester%20Ride%20Copilot.%0A%0AVille%20%3A%20%0AApplication%20(Uber%20Driver%20ou%20Bolt%20Driver)%20%3A%20%0A">Je veux le lien en premier</a>
+          <a class="ghost" href="#offre">Voir le prix</a>
+        </div>
+        <p class="note">Pour les chauffeurs de 18 ans et plus. Uber Driver et Bolt Driver. Indépendant d'Uber, de Bolt et de Google.</p>
+      </div>
+      <aside class="bubble" aria-label="Exemple de verdict">
+        <div class="tag">Exemple de bulle</div>
+        <p class="fare">14,80 €</p>
+        <p class="meta">22 min · 11 km · après vos frais</p>
+        <div class="score">
+          <strong>8,4 / 10</strong>
+          <em>RENTABLE</em>
+        </div>
+        <p class="fine">Énergie, loyer ou crédit du véhicule, et vos seuils en €/h et en €/km. Ce chiffre est un exemple, pas une course réelle.</p>
+        <div class="legend">
+          <span><i class="dot g"></i>Rentable</span>
+          <span><i class="dot a"></i>À évaluer</span>
+          <span><i class="dot r"></i>Pas rentable</span>
+        </div>
+      </aside>
+    </div>
+
+    <section>
+      <h2>Trois secondes, pas un tableur.</h2>
+      <div class="steps">
+        <article class="step"><b>01</b>Une offre apparaît dans Uber Driver ou Bolt Driver.</article>
+        <article class="step"><b>02</b>Ride Copilot calcule sur votre téléphone, avec vos propres frais.</article>
+        <article class="step"><b>03</b>La bulle donne le verdict. Vous décidez. Rien n'est cliqué à votre place.</article>
+      </div>
+    </section>
+
+    <section id="offre">
+      <div class="price">
+        <div>
+          <h2>Ride Copilot Premium</h2>
+          <p class="lead">Essai 7 jours, puis 9,90&nbsp;€ par mois en France. Sans engagement : vous arrêtez dans Google Play, au moins 24 heures avant la fin de l'essai pour ne rien payer.</p>
+          <a class="btn" href="mailto:gregoryguyot.gg@gmail.com?subject=Ride%20Copilot%20%E2%80%94%20je%20veux%20le%20lien&amp;body=Bonjour%2C%0A%0AJe%20suis%20chauffeur%20et%20je%20veux%20tester%20Ride%20Copilot.%0A%0AVille%20%3A%20%0AApplication%20(Uber%20Driver%20ou%20Bolt%20Driver)%20%3A%20%0A">Écrire pour recevoir le lien</a>
+        </div>
+        <div>
+          <p class="amount">9,90 € <small>/ mois</small></p>
+          <p class="fine">Le prix qui compte est celui affiché par Google Play avant la confirmation. Google encaisse. Ride Copilot ne voit pas votre carte.</p>
+        </div>
+      </div>
+      <ul class="trust">
+        <li>Pas de compte Ride Copilot à créer.</li>
+        <li>Cette version n'utilise pas votre position.</li>
+        <li>Vos courses ne sont pas envoyées à l'éditeur.</li>
+        <li>L'historique reste sur le téléphone, 30 jours maximum.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ride Copilot est éditée par Grégory Guyot, GG Studio Apps, en France. Contact : <a href="mailto:gregoryguyot.gg@gmail.com">gregoryguyot.gg@gmail.com</a>.</p>
+    <p><a href="ride-copilot-confidentialite.html">Politique de confidentialité de Ride Copilot</a> · <a href="confidentialite.html">Politique de confidentialité de RecPro</a></p>
+  </footer>
+</div>
+</body>
+</html>
